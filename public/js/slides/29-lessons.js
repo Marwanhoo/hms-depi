@@ -25,13 +25,13 @@
 
       <div class="lessons">
         ${rows.map(([challenge, lesson]) => `
-          <div class="lesson-row frag">
-            <div class="card">
+          <div class="lesson-row frag ring-inside">
+            <div class="card ring" style="--c:var(--crimson)">
               <div class="label c-crim">Challenge</div>
               ${esc(challenge)}
             </div>
             <span class="sep">→</span>
-            <div class="card">
+            <div class="card ring" style="--c:var(--mint)">
               <div class="label c-mint">Lesson learned</div>
               ${esc(lesson)}
             </div>

@@ -94,15 +94,17 @@ The deck is a website that behaves like PowerPoint: one slide at a time, and eve
 | Effect | What you see |
 |---|---|
 | **Moving glow** | Soft coloured lights drift into place behind every slide. |
+| **Living background** | After they arrive, the lights keep breathing very slowly, so a slide never looks frozen. |
 | **Staggered rise** | Content rises in piece by piece instead of appearing all at once. |
 | **Pop** | Tags and badges pop in with a small bounce. |
 | **Growing bars** | Chart bars and timeline bars grow from left to right. |
-| **Count-up numbers** | The big figures count up from zero to their real value. |
+| **Count-up numbers** | The big figures count up from zero to their real value, then land with a small pop. Chart values count along with their bars. |
 | **Handwriting** | Handwritten remarks are written out as if by a pen. |
 | **Pen strokes** | Hand-drawn arrows, circles and underlines draw themselves. |
-| **Click-to-reveal** | Key findings appear one at a time as the presenter clicks. |
+| **Click-to-reveal** | Key findings appear one at a time as the presenter clicks, each with a brief highlight. |
+| **Fly-in** | The four Jira screenshots fly into place from the four corners, around a "+" that draws itself. |
 | **Spinning rings** | On the closing slide the team circle turns slowly. |
-| **Cross-fade** | Each slide fades smoothly into the next. |
+| **Slide change** | Each slide fades into the next while the content glides in the direction you are moving — forward or back. |
 
 Pictures cannot show this — [open the presentation](https://hms-depi.web.app) to see it move.
 

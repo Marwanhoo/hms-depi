@@ -55,13 +55,13 @@
     el.setAttribute('aria-roledescription', 'slide');
     el.setAttribute('aria-label', 'Slide ' + (i + 1) + ' of ' + total + (def.title ? ': ' + def.title : ''));
 
-    var html = (def.glow || []).join('');
-    html += '<div class="body' + (def.pad === 'cover' ? ' cover' : '') + '">' + part(def, 'body', i + 1) + '</div>';
-    html += part(def, 'overlay', i + 1);
+    // foreground = content + free-positioned items + footer; the glows stay behind it
+    var fg = '<div class="body' + (def.pad === 'cover' ? ' cover' : '') + '">' + part(def, 'body', i + 1) + '</div>';
+    fg += part(def, 'overlay', i + 1);
     if (def.footer !== false) {
-      html += '<div class="slide-footer"><span>' + HMS.esc(FOOTER_TEXT) + '</span><span>' + HMS.pad2(i + 1) + '</span></div>';
+      fg += '<div class="slide-footer"><span>' + HMS.esc(FOOTER_TEXT) + '</span><span>' + HMS.pad2(i + 1) + '</span></div>';
     }
-    el.innerHTML = html;
+    el.innerHTML = (def.glow || []).join('') + '<div class="slide-fg">' + fg + '</div>';
     return el;
   }
 
@@ -71,6 +71,7 @@
     var i = Math.max(0, Math.min(total - 1, target));
     var reduced = HMS.reducedMotion.matches;
     var previous = current;
+    var direction = previous ? (i > index ? 1 : (i < index ? -1 : 0)) : 0;   // 1 forward · -1 back
     var el;
 
     try {
@@ -80,7 +81,11 @@
       return;
     }
 
-    if (!reduced) el.classList.add('enter');
+    if (!reduced) {
+      el.classList.add('enter');
+      if (direction > 0) el.classList.add('from-right');
+      if (direction < 0) el.classList.add('from-left');
+    }
     stage.appendChild(el);                 // later in the DOM = painted on top
 
     index = i;
@@ -104,6 +109,8 @@
       });
       previous.setAttribute('aria-hidden', 'true');
       previous.style.pointerEvents = 'none';
+      previous.classList.remove('from-right', 'from-left');
+      if (!reduced && direction) previous.classList.add(direction > 0 ? 'to-left' : 'to-right');
       global.setTimeout(function () {
         if (previous.parentNode) previous.parentNode.removeChild(previous);
       }, reduced ? 0 : FADE_MS + 80);
@@ -325,13 +332,17 @@
       });
     }
 
-    // Decode the pictures now so no slide hitches when it first shows them.
-    ['assets/shaza.png', 'assets/github-mark.png', 'assets/jira-logo.png'].forEach(function (src) {
-      jobs.push(HMS.hasImage(src));
-    });
-
     var timeout = new Promise(function (resolve) { global.setTimeout(resolve, 3000); });
     return Promise.race([Promise.all(jobs), timeout]);
+  }
+
+  /** Fetch the pictures in the background so no slide waits for one later. */
+  function warmImages() {
+    [
+      'assets/jira-logo.png', 'assets/jira-status.jpg', 'assets/jira-sprints.jpg',
+      'assets/jira-assignees.jpg', 'assets/jira-tasks.jpg',
+      'assets/shaza.png', 'assets/github-mark.png'
+    ].forEach(function (src) { HMS.hasImage(src); });
   }
 
   function start() {
@@ -379,6 +390,7 @@
       go(first.slide, first.step);
       wake();
       if (first.slide === 0) showHint();
+      warmImages();
     });
   }
 

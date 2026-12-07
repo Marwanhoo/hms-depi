@@ -75,6 +75,13 @@
 :where(.slide) :where(b, strong) { font-weight: 700; }
 :where(.slide) a { color: inherit; }
 
+/* Everything except the background glows sits in this layer (it is what moves
+   sideways during a slide change). */
+.slide-fg {
+  position: absolute;
+  inset: 0;
+}
+
 /* Flow content: 128px left/right/top, 160px bottom (content area 1664px). */
 .body {
   position: absolute;

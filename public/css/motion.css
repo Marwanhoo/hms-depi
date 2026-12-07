@@ -10,6 +10,7 @@
      class="pop"             scale in with a small bounce  (500ms)
      class="grow"            bar grows from the left       (850ms)
      class="grow-y"          thin line grows downwards     (350ms)
+     class="fly"             flies in from any direction   (700ms)  style="--fx:-70px; --fy:-50px"
    Delay:  add  d1 … d18  (50ms steps)   or   style="--d:320ms"
    Speed:  style="--t:1.2s"  overrides the duration of any of the above.
 
@@ -32,7 +33,7 @@
    Delay steps.  --d must not leak from a parent into its animated children,
    so every animated class resets it first.
    -------------------------------------------------------------------------- */
-.rise, .fade, .pop, .grow, .grow-y { --d: 0ms; }
+.rise, .fade, .pop, .grow, .grow-y, .fly { --d: 0ms; }
 
 .d1  { --d: 50ms; }   .d2  { --d: 100ms; }  .d3  { --d: 150ms; }
 .d4  { --d: 200ms; }  .d5  { --d: 250ms; }  .d6  { --d: 300ms; }
@@ -80,6 +81,13 @@
   animation: grow-y var(--t, .35s) var(--ease-out) var(--d) both;
 }
 
+/* fly — arrives from wherever --fx / --fy point (e.g. a picture from its corner) */
+@keyframes fly-in {
+  from { opacity: 0; transform: translate(var(--fx, 0px), var(--fy, 40px)) scale(.9); }
+  to   { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+.fly { animation: fly-in var(--t, .7s) var(--ease-out) var(--d) both; }
+
 /* --------------------------------------------------------------------------
    4.1  Moving glow — a soft light that drifts into place behind the content.
    Position, colour and the "drift from" offset come from Glow() in JS.
@@ -98,7 +106,16 @@
   pointer-events: none;
   background: radial-gradient(circle, rgba(var(--g), var(--a)) 0%, rgba(var(--g), 0) 62%);
   will-change: transform, opacity;
-  animation: glow-in 3.2s var(--ease-glow) both;
+  /* 1) drift into place   2) then keep breathing very slowly, so the slide never looks frozen */
+  animation: glow-in 3.2s var(--ease-glow) both,
+             glow-float 17s ease-in-out 3.2s infinite alternate;
+}
+.glow + .glow { animation-duration: 3.2s, 23s; }   /* the second light moves at its own pace */
+
+/* Living background: a few dozen pixels back along the path the glow came in on. */
+@keyframes glow-float {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(calc(var(--fx) * .07), calc(var(--fy) * .07)) scale(1.05); }
 }
 
 /* --------------------------------------------------------------------------
@@ -168,6 +185,7 @@
    4.5  Fragments — hidden until the presenter presses "next".
    -------------------------------------------------------------------------- */
 .frag {
+  position: relative;
   opacity: 0;
   transform: translateY(20px);
   transition: opacity .4s ease-out, transform .4s ease-out;
@@ -176,6 +194,24 @@
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Reveal pulse: a thin accent outline flashes once around what was just revealed. */
+@keyframes frag-ring {
+  from { opacity: .85; transform: scale(1); }
+  to   { opacity: 0;   transform: scale(1.025); }
+}
+.frag.on::after,
+.frag.on .ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px var(--c, var(--mint));
+  opacity: 0;
+  pointer-events: none;
+  animation: frag-ring .8s ease-out .12s both;
+}
+.frag.on.ring-inside::after { content: none; }      /* the ring goes on its .ring children instead */
 
 /* --------------------------------------------------------------------------
    4.6  Continuous loops (Q&A slide only)
@@ -195,6 +231,22 @@
   to   { opacity: 1; }
 }
 .slide.enter { animation: slide-in .4s ease both; }
+
+/* On top of the cross-fade, the content follows the direction of travel:
+   going forward the old content slips away to the left and the new one settles
+   in from the right; going back it is mirrored. (Backgrounds and glows stay put.) */
+@keyframes fg-in {
+  from { transform: translateX(var(--shift)); }
+  to   { transform: translateX(0); }
+}
+@keyframes fg-out {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(var(--shift)); }
+}
+.slide.from-right > .slide-fg { --shift: 32px;  animation: fg-in .5s var(--ease-out) both; }
+.slide.from-left  > .slide-fg { --shift: -32px; animation: fg-in .5s var(--ease-out) both; }
+.slide.to-left    > .slide-fg { --shift: -48px; animation: fg-out .32s cubic-bezier(.4, 0, 1, 1) both; }
+.slide.to-right   > .slide-fg { --shift: 48px;  animation: fg-out .32s cubic-bezier(.4, 0, 1, 1) both; }
 
 /* --------------------------------------------------------------------------
    Reduced motion: show the finished state, no movement.

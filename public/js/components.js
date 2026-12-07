@@ -158,7 +158,8 @@
         '<div class="bar-label">' + esc(r.label) +
           (r.note ? ' <small>' + esc(r.note) + '</small>' : '') + '</div>' +
         GrowBar({ pct: pct, color: r.color, delay: delay }) +
-        '<div class="bar-val">' + esc(r.value) + '</div>' +
+        // the value counts up while its bar grows
+        '<div class="bar-val" data-count data-count-delay="' + delay + '" data-count-dur="850" data-count-quiet>' + esc(r.value) + '</div>' +
       '</div>';
     }).join('');
 
@@ -246,7 +247,12 @@
     ? global.matchMedia('(prefers-reduced-motion: reduce)')
     : { matches: false };
 
-  /** Run the count-up on every [data-count] element inside `root`. */
+  /**
+   * Run the count-up on every [data-count] element inside `root`.
+   *   data-count-delay="400"   wait this many ms before starting   (default 0)
+   *   data-count-dur="850"     how long the count takes, in ms     (default 1400)
+   *   data-count-quiet         skip the small "landing" pop at the end
+   */
   function runCountUps(root) {
     var nodes = root.querySelectorAll('[data-count]');
     Array.prototype.forEach.call(nodes, function (el) {
@@ -256,25 +262,38 @@
       var prefix = m[1], target = parseInt(m[2], 10), suffix = m[3];
       if (reducedMotion.matches || target === 0) return;
 
-      var DURATION = 1400;
+      var delay = parseFloat(el.getAttribute('data-count-delay')) || 0;
+      var duration = parseFloat(el.getAttribute('data-count-dur')) || 1400;
+      var quiet = el.hasAttribute('data-count-quiet');
       var startTime = null;
       var shown = -1;
 
       el.textContent = prefix + '0' + suffix;
 
+      function land() {
+        el.textContent = finalText;              // always end exactly on the real text
+        if (quiet || !el.animate) return;
+        // a tiny "landed" pop, growing away from the side the number is anchored to
+        var align = global.getComputedStyle(el).textAlign;
+        el.style.transformOrigin = (align === 'right' || align === 'end' ? 'right' : 'left') + ' center';
+        el.animate(
+          [{ transform: 'scale(1)' }, { transform: 'scale(1.06)', offset: 0.4 }, { transform: 'scale(1)' }],
+          { duration: 380, easing: 'ease-out' }
+        );
+      }
+
       function frame(now) {
-        if (!el.isConnected) return;            // slide was left
-        if (startTime === null) startTime = now;
-        var p = Math.min(1, (now - startTime) / DURATION);
-        if (p >= 1) {                            // always end exactly on the real text
-          el.textContent = finalText;
-          return;
-        }
-        var eased = 1 - Math.pow(1 - p, 3);      // ease-out
-        var value = Math.round(target * eased);
-        if (value !== shown) {
-          shown = value;
-          el.textContent = prefix + value + suffix;
+        if (!el.isConnected) return;             // slide was left
+        if (startTime === null) startTime = now + delay;
+        var p = (now - startTime) / duration;
+        if (p >= 1) { land(); return; }
+        if (p > 0) {
+          var eased = 1 - Math.pow(1 - p, 3);    // ease-out
+          var value = Math.round(target * eased);
+          if (value !== shown) {
+            shown = value;
+            el.textContent = prefix + value + suffix;
+          }
         }
         global.requestAnimationFrame(frame);
       }
@@ -282,7 +301,7 @@
     });
   }
 
-  /* ---- optional files (demo video, Jira screenshot) --------------------- */
+  /* ---- optional files (demo video) + image warm-up ------------------------ */
 
   var probes = {};
 

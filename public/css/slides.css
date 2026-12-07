@@ -299,31 +299,60 @@
   background: var(--text-strong);
 }
 .jira-chip img { display: block; width: 206px; height: 80px; object-fit: contain; }
-.shot-frame {
+/* The board: a window with four panes around a "+".
+   Column widths and row heights follow the pictures' own proportions, so each
+   one fills its pane with less than 2% trimmed. */
+.jira-wrap { position: relative; height: 608px; }
+.jira-board {
   position: relative;
-  flex: 1 1 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-  border: 2px dashed #4A4A50;
+  width: 1276px;
+  height: 608px;
+  margin: 0 auto;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 534px 694px;
+  grid-template-rows: 269px 291px;
+  gap: 16px;
   border-radius: 24px;
   background: var(--card-2);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.jira-pane {
+  position: relative;
+  margin: 0;
   overflow: hidden;
+  border-radius: 12px;
+  background: #1D2125;
 }
-.shot-frame > img {
+.jira-pane img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.jira-pane::after {                    /* accent edge that ties the pane to its label */
+  content: '';
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: none;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--c);
 }
-.shot-frame.has-shot { border-style: solid; border-color: var(--line); }
-.shot-frame.has-shot > img { display: block; }
-.shot-frame.has-shot > :not(img) { display: none; }
+.jira-pane.left::after  { left: 0; }
+.jira-pane.right::after { right: 0; }
+
+/* the "+" itself: two hairlines that grow outward from the centre */
+.jira-cross-h,
+.jira-cross-v {
+  position: absolute;
+  border-radius: 1px;
+  background: #4A4A50;
+  transform-origin: center;
+}
+.jira-cross-h { left: 16px; right: 16px; top: 292px; height: 2px; }
+.jira-cross-v { top: 16px; bottom: 16px; left: 557px; width: 2px; }
+
+/* labels beside each row */
+.jira-tag { position: absolute; white-space: nowrap; }
+.jira-tag.left  { right: calc(50% + 638px + 20px); }
+.jira-tag.right { left: calc(50% + 638px + 20px); }
+.jira-tag.top    { top: 132px; }
+.jira-tag.bottom { top: 428px; }
 
 /* ---- 28 · GitHub --------------------------------------------------------- */
 
@@ -349,6 +378,7 @@
 .lesson-row { display: flex; align-items: center; gap: 24px; }
 .lesson-row .card { flex: 1 1 0; padding: 20px 30px; color: var(--text); }
 .lesson-row .label { margin-bottom: 4px; }
+.ring { position: relative; }          /* reveal pulse target inside a fragment */
 
 /* ---- 30 · Conclusion ----------------------------------------------------- */
 

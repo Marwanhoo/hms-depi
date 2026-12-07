@@ -37,6 +37,10 @@ To publish somewhere else, change `"site"` in `firebase.json` and `SITE` in `dep
 
 HTML, CSS, JS and images are served with `Cache-Control: no-cache`, so a new deploy shows up on the next refresh.
 
+## Link preview (WhatsApp card)
+
+Sharing the link shows a card with a title, description and picture. The picture is `public/assets/og-cover.jpg` (1200 × 630) and the text is in the `og:` meta tags at the top of `public/index.html`. Those tags hold the full site address, so update them if the address changes. Apps cache previews: after changing the card, share the link as `https://hms-depi.web.app/?2` to force a fresh one.
+
 ## Files to drop in
 
 | File | Slide | What happens |

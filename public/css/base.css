@@ -1,0 +1,355 @@
+/* ==========================================================================
+   DESIGN SYSTEM — tokens, type scale and the shared building blocks.
+   Every px value lives on the fixed 1920×1080 stage (the stage is scaled to
+   the window by js/deck.js), so nothing here needs media queries.
+   ========================================================================== */
+
+:root {
+  /* surfaces */
+  --bg: #1C1C1E;
+  --bg-deep: #151517;
+  --card: #262629;
+  --card-2: #232326;
+  --track: #2A2A2E;
+  --line: #3A3A3F;
+  --line-soft: #333338;
+
+  /* text */
+  --text-strong: #F7F7F8;
+  --text: #EDEDF0;
+  --text-lead: #DADADF;
+  --text-body: #C9C9CF;
+  --text-soft: #A1A1A8;
+  --text-muted: #8E8E95;
+  --text-faint: #5A5A60;
+
+  /* accents */
+  --sky: #67CFF5;
+  --lavender: #C3A6F7;
+  --mint: #3EE6B4;
+  --crimson: #C9184A;
+  --pink: #FF7A93;
+  --grey: #8E8E95;
+
+  /* fonts */
+  --font-head: 'Poppins', Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-hand: 'Caveat', 'Brush Script MT', ui-serif, Georgia, serif;
+}
+
+/* --------------------------------------------------------------------------
+   Accent helpers.  Put ONE of these on an element (or a parent) and every
+   coloured component inside picks it up:
+     --c  = the accent colour      --on = text colour that sits on that accent
+     --rgb = the same accent as r,g,b (for translucent glows)
+   -------------------------------------------------------------------------- */
+.c-sky   { --c: var(--sky);      --on: var(--bg);          --rgb: 103, 207, 245; }
+.c-lav   { --c: var(--lavender); --on: var(--bg);          --rgb: 195, 166, 247; }
+.c-mint  { --c: var(--mint);     --on: var(--bg);          --rgb: 62, 230, 180; }
+.c-crim  { --c: var(--crimson);  --on: var(--text-strong); --rgb: 201, 24, 74; }
+.c-pink  { --c: var(--pink);     --on: var(--bg);          --rgb: 255, 122, 147; }
+.c-grey  { --c: var(--grey);     --on: var(--bg);          --rgb: 142, 142, 149; }
+
+/* --------------------------------------------------------------------------
+   Slide frame
+   -------------------------------------------------------------------------- */
+.slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  contain: strict;
+  background: var(--bg);
+  color: var(--text-body);
+  font: 400 24px/1.55 var(--font-body);
+  letter-spacing: .2px;
+  text-wrap: pretty;
+}
+.slide.deep { background: var(--bg-deep); }
+
+.slide *,
+.slide *::before,
+.slide *::after { box-sizing: border-box; }
+
+/* :where() keeps these resets at zero specificity, so any class can override them. */
+:where(.slide) :where(h1, h2, h3, p, ul) { margin: 0; }
+:where(.slide) :where(b, strong) { font-weight: 700; }
+:where(.slide) a { color: inherit; }
+
+/* Flow content: 128px left/right/top, 160px bottom (content area 1664px). */
+.body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 128px 128px 160px;
+}
+.body.cover { padding: 128px; }
+
+/* Footer — pinned 64px from the bottom on every slide except cover and Q&A. */
+.slide-footer {
+  position: absolute;
+  left: 128px;
+  bottom: 64px;
+  width: 1664px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Type scale
+   -------------------------------------------------------------------------- */
+.h1 {
+  font: 700 96px/1.1 var(--font-head);
+  letter-spacing: -2px;
+  color: var(--text-strong);
+}
+.h1 > span { display: block; }
+
+.h2 {
+  font: 700 64px/1.1 var(--font-head);
+  letter-spacing: -1px;
+  color: var(--text-strong);
+  margin: 0 0 64px;
+}
+.label + .h2 { margin-top: 12px; }
+
+.h3 {
+  font: 600 32px/1.3 var(--font-head);
+  color: var(--text-strong);
+}
+
+.lead {
+  font: 400 32px/1.45 var(--font-body);
+  color: var(--text-lead);
+}
+
+/* "eyebrow" label */
+.label {
+  font: 600 24px/1.55 var(--font-head);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--c, var(--text-muted));
+}
+
+.t-strong { color: var(--text-strong); }
+.t-text   { color: var(--text); }
+.t-soft   { color: var(--text-soft); }
+.t-muted  { color: var(--text-muted); }
+.t-accent { color: var(--c); }
+.semi     { font-weight: 600; }
+
+/* --------------------------------------------------------------------------
+   Layout helpers
+   -------------------------------------------------------------------------- */
+.spacer { flex: 1 1 0; height: 0; min-height: 0; }
+.abs    { position: absolute; }
+
+.grid   { display: grid; }
+.cols-2 { grid-template-columns: 1fr 1fr; }
+.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+/* --------------------------------------------------------------------------
+   Cards, pills, dots
+   -------------------------------------------------------------------------- */
+.card {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 32px 36px;
+}
+
+.pill {
+  display: inline-block;
+  font: 600 24px/1.55 var(--font-head);
+  padding: 10px 28px;
+  border-radius: 999px;
+  background: var(--c);
+  color: var(--on);
+  white-space: nowrap;
+}
+.pill.sm   { padding: 4px 18px; }
+.pill.dark { background: var(--track); color: var(--text); }
+
+.pills { display: flex; flex-wrap: wrap; gap: 18px; }
+
+.dot {
+  flex: none;
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.dot.s18 { width: 18px; height: 18px; }
+.dot.s22 { width: 22px; height: 22px; }
+
+/* --------------------------------------------------------------------------
+   KPI row (3 big numbers)
+   -------------------------------------------------------------------------- */
+.kpis { display: flex; gap: 28px; margin-bottom: 44px; }
+.kpi {
+  flex: 1 1 0;
+  background: var(--card);
+  border-radius: 24px;
+  padding: 26px 36px;
+}
+.kpi-num {
+  font: 700 80px/1.1 var(--font-head);
+  letter-spacing: -2px;
+  color: var(--text-strong);
+}
+.kpi-num.mint { color: var(--mint); }
+.kpi-cap { margin-top: 4px; }
+
+/* small severity / priority tiles */
+.tiles { display: flex; gap: 20px; margin-bottom: 40px; }
+.tile {
+  flex: 1 1 0;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 20px 26px;
+}
+.tile-num { font: 700 64px/1.1 var(--font-head); color: var(--c); }
+.tile-cap { color: var(--text); }
+
+/* --------------------------------------------------------------------------
+   Horizontal bar chart  (label · track+fill · value)
+   -------------------------------------------------------------------------- */
+.bars { display: flex; flex-direction: column; gap: 18px; }
+.bar-row { display: flex; align-items: center; gap: 24px; }
+.bar-label { flex: none; width: var(--lw, 480px); color: var(--text); }
+.bar-label small { font-size: inherit; color: var(--text-muted); }
+.track {
+  flex: 1 1 0;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--track);
+}
+.fill {
+  height: 28px;
+  border-radius: 14px;
+  background: var(--c);
+}
+.bar-val {
+  flex: none;
+  width: 64px;
+  text-align: right;
+  font: 600 24px/1.55 var(--font-head);
+  color: var(--text-strong);
+}
+
+/* stacked bar: several coloured segments in one rounded bar */
+.stack {
+  display: flex;
+  height: 28px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.stack > i { display: block; flex: none; height: 100%; background: var(--c); }
+
+/* legend (dot + text) */
+.legend { display: flex; gap: 48px; }
+.legend > span { display: flex; align-items: center; gap: 14px; color: var(--text); }
+
+/* --------------------------------------------------------------------------
+   Timeline pill bar (cover staircase, roadmap, GitHub flow)
+   -------------------------------------------------------------------------- */
+.tl-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 52px;
+  padding: 0 24px 0 10px;
+  border-radius: 26px;
+  background: var(--c);
+  color: var(--on);
+  font: 600 24px/1.55 var(--font-head);
+}
+.tl-dot {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+.tl-name { flex: 1 1 0; text-align: center; white-space: nowrap; }
+.tl-chip {
+  flex: none;
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--c);
+}
+.tl-stem {
+  width: 2px;
+  height: 36px;
+  margin-left: 25px;
+  background: var(--c);
+}
+
+/* --------------------------------------------------------------------------
+   Avatars
+   -------------------------------------------------------------------------- */
+.avatar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--c);
+  color: var(--on);
+  font: 700 24px/1.55 var(--font-head);
+}
+.avatar.lg { width: 80px; height: 80px; }
+.avatar img {
+  display: block;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   Repeated card types
+   -------------------------------------------------------------------------- */
+
+/* "Step 0N" card — slides 10, 15, 20 */
+.step { display: flex; flex-direction: column; }
+.step > .pill { align-self: flex-start; margin-bottom: 18px; }
+.step > p { margin-top: 14px; }
+
+/* walkthrough card — slides 12, 17, 25 */
+.walk { display: flex; flex-direction: column; padding: 34px 38px; }
+.walk > .pill { align-self: flex-start; margin-bottom: 22px; }
+.walk > .h3 { margin-bottom: 12px; }
+.walk-lead { max-width: 1400px; margin-bottom: 56px; }
+
+/* key-finding card — slides 14, 19 */
+.findings { display: flex; flex-direction: column; gap: 16px; }
+.finding {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 16px 24px;
+  color: var(--text);
+}
+.finding > .label { margin-bottom: 4px; }
+
+/* dot + label heading used inside cards — slides 4, 23 */
+.dot-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+
+/* dot list — slides 7, 30 */
+.dot-list { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.dot-list > div { display: flex; align-items: center; gap: 16px; color: var(--text); }
+.dot-list.soft > div { color: var(--text-soft); }
+.dot-list.top > div { align-items: flex-start; }
+.dot-list.top .dot { margin-top: 12px; }
+
+/* arrows / chevrons between cards */
+.sep {
+  flex: none;
+  font: 400 32px/1.55 var(--font-head);
+  color: var(--text-faint);
+}

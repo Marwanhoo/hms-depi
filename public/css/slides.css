@@ -1,0 +1,467 @@
+/* ==========================================================================
+   SLIDE-SPECIFIC LAYOUT
+   Shared pieces (cards, pills, bars, KPIs…) live in base.css. This file only
+   holds what is particular to one slide or one family of slides.
+   ========================================================================== */
+
+/* ---- shared across several slides --------------------------------------- */
+
+.chart-label { margin-bottom: 18px; }
+
+/* "Step 0N" grids — 10, 15, 20 */
+.steps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.steps.tight .card { padding: 26px 32px; }
+
+/* walkthrough cards — 12, 17, 25 */
+.walks { display: grid; gap: 32px; }
+.walks.two   { grid-template-columns: 1fr 1fr; gap: 36px; }
+.walks.three { grid-template-columns: 1fr 1fr 1fr; }
+
+/* two-column data slides — 14, 19, 23, 26 */
+.split { display: flex; gap: 64px; }
+.split-left  { flex: none; width: 920px; display: flex; flex-direction: column; }
+.split-right { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+
+/* ---- 01 · Cover ---------------------------------------------------------- */
+
+.s01-lead { margin: 32px 0 44px; }
+
+/* ---- 02 · Agenda --------------------------------------------------------- */
+
+.agenda {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: repeat(5, auto);
+  grid-auto-flow: column;              /* items run top-to-bottom, then next column */
+  gap: 30px 64px;
+}
+.agenda-item { display: flex; align-items: center; gap: 22px; color: var(--text); }
+.agenda-num {
+  flex: none;
+  width: 64px;
+  padding: 6px 0;
+  border-radius: 999px;
+  text-align: center;
+  background: var(--c);
+  color: var(--on);
+  font: 600 24px/1.55 var(--font-head);
+}
+
+/* ---- 03 · Project Overview ----------------------------------------------- */
+
+.sys-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.sys { display: flex; flex-direction: column; }
+.sys > .pill { align-self: flex-start; }
+.sys > .h3 { margin-top: 24px; }
+.sys > p { margin-top: 14px; }
+.sys > ul {
+  margin: 20px 0 28px;
+  padding: 0 0 0 28px;
+  list-style: disc;
+  line-height: 1.6;
+  color: var(--text-lead);
+}
+.sys-foot {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---- 04 · Objectives ----------------------------------------------------- */
+
+.objectives { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.objectives .card > p { margin-top: 14px; }
+
+/* ---- 05 · Video demo ----------------------------------------------------- */
+
+.video-frame {
+  position: relative;
+  align-self: center;
+  width: 1104px;
+  height: 524px;
+  border: 2px solid var(--line);
+  border-radius: 28px;
+  background: var(--card-2);
+  overflow: hidden;
+}
+.video-ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+.video-ph svg { display: block; }
+.video-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--card-2);           /* side bars blend into the frame */
+  display: none;
+}
+.video-frame.has-video video { display: block; }
+.video-frame.has-video .video-ph { display: none; }
+
+/* ---- 06 · Roadmap -------------------------------------------------------- */
+
+.axis { position: absolute; left: 128px; top: 274px; display: block; }
+.axis path { fill: none; stroke: var(--grey); stroke-width: 2; }
+.axis-labels {
+  position: absolute;
+  left: 128px;
+  top: 232px;
+  width: 1680px;
+  display: grid;
+  grid-template-columns: repeat(4, 420px);
+  font: 600 24px/1.55 var(--font-head);
+  color: var(--text);
+}
+.sprint { position: absolute; }
+.sprint-text { width: 380px; margin-top: 8px; }
+.sprint-text p { margin-top: 8px; }
+.sprint-text strong {
+  display: block;
+  margin-top: 14px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+/* ---- 07 · Scope & STLC --------------------------------------------------- */
+
+.scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.stlc-label { margin: 44px 0 18px; }
+.stlc { display: flex; align-items: center; gap: 12px; }
+.stlc-card {
+  flex: 1 1 0;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 18px 22px;
+}
+.stlc-num { font: 700 24px/1.55 var(--font-head); color: var(--c); margin-bottom: 4px; }
+.stlc-name { font-weight: 600; line-height: 1.4; color: var(--text); white-space: pre-line; }
+
+/* ---- 08 · Tools ---------------------------------------------------------- */
+
+.tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 22px 26px;
+}
+.tool-name { display: flex; align-items: center; gap: 18px; font-weight: 600; color: var(--text-strong); }
+.tool-name .dot { margin-top: 10px; }
+.tool-role { line-height: 1.75; color: var(--text-soft); }
+.env-pills { display: flex; gap: 20px; margin-top: 36px; }
+
+/* ---- 09 · Team ----------------------------------------------------------- */
+
+.leader { display: flex; align-items: center; gap: 32px; margin-bottom: 28px; }
+.leader p { margin-top: 6px; }
+.members { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.member { padding: 28px 30px; }
+.member .h3 { margin: 18px 0 14px; }
+.shared-note { margin-top: 32px; color: var(--text-soft); }
+.shared-note b { color: var(--mint); }
+
+/* ---- 13 · Manual results ------------------------------------------------- */
+
+.stack.big { height: 44px; border-radius: 22px; }
+.legend.after-bar { margin-top: 26px; }
+.note-line { margin-top: 24px; color: var(--text-muted); }
+
+/* ---- 15 · API approach --------------------------------------------------- */
+
+.methods {
+  position: absolute;
+  left: 1000px;
+  top: 208px;
+  width: 792px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+}
+.outputs { margin-top: 28px; }
+.outputs b { color: var(--mint); }
+
+/* ---- 18 · API results ---------------------------------------------------- */
+
+.legend.before-bars { margin-bottom: 20px; }
+.bar-row > .stack { flex: 1 1 0; }
+.bar-note { flex: none; width: 280px; color: var(--text-body); }
+.note-line.tight { margin-top: 20px; }
+
+/* ---- 21 · Brainstorming -------------------------------------------------- */
+
+.people { display: flex; justify-content: space-between; }
+.person {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.person .avatar { font-weight: 600; }
+.brain-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 40px 0;
+  padding: 22px 36px;
+  border-radius: 999px;
+  background: var(--card);
+}
+.flow { display: flex; align-items: center; gap: 18px; }
+.flow .card { flex: 1 1 0; display: flex; flex-direction: column; }
+.flow .card .pill { align-self: flex-start; margin-bottom: 18px; }
+.flow .card p { margin-top: 6px; }
+
+/* ---- 22 · Architecture layers -------------------------------------------- */
+
+.layers { display: flex; flex-direction: column; gap: 16px; }
+.layer {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 12px 36px;
+  border-radius: 26px;
+  background: var(--c);
+  color: var(--on);
+}
+.layer-id { flex: none; width: 48px; font: 700 24px/1.55 var(--font-head); }
+.layer .h3 { color: inherit; }
+.layer-sub { color: var(--track); }
+.layer.c-crim .layer-sub { color: var(--text-strong); }
+
+/* ---- 23 · Project structure ---------------------------------------------- */
+
+.tree {
+  flex: none;
+  width: 722px;
+  padding: 32px 40px;
+  border: 1px solid var(--line-soft);
+  border-radius: 24px;
+  background: var(--bg-deep);
+  line-height: 1.75;
+  color: var(--text-lead);
+}
+.tree > div { padding-left: 34px; }
+.tree > .tree-root { padding-left: 0; font-weight: 600; color: var(--text-strong); }
+.tree > .tree-file { color: var(--sky); }
+.traits { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+
+/* ---- 26 · Automation results --------------------------------------------- */
+
+.split-left.narrow { width: 760px; }
+.pass-num {
+  font: 700 96px/1.1 var(--font-head);
+  letter-spacing: -2px;
+  color: var(--mint);
+}
+.result-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; }
+.rtile { background: var(--card); border-radius: 20px; padding: 18px 26px; }
+.rtile-num { font: 700 56px/1.1 var(--font-head); color: var(--text-strong); }
+.run-card { display: flex; flex-direction: column; gap: 22px; }
+.run-row {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.run-row:last-child { padding-bottom: 0; border-bottom: 0; }
+.run-row > span:first-child { color: var(--text-soft); }
+.run-row > span:last-child { font-weight: 600; color: var(--text-strong); }
+.run-row > span.ok { color: var(--mint); }
+
+/* ---- 27 · Jira ----------------------------------------------------------- */
+
+.jira-chip {
+  position: absolute;
+  left: 1500px;
+  top: 140px;
+  width: 292px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px;
+  background: var(--text-strong);
+}
+.jira-chip img { display: block; width: 206px; height: 80px; object-fit: contain; }
+.shot-frame {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  border: 2px dashed #4A4A50;
+  border-radius: 24px;
+  background: var(--card-2);
+  overflow: hidden;
+}
+.shot-frame > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: none;
+}
+.shot-frame.has-shot { border-style: solid; border-color: var(--line); }
+.shot-frame.has-shot > img { display: block; }
+.shot-frame.has-shot > :not(img) { display: none; }
+
+/* ---- 28 · GitHub --------------------------------------------------------- */
+
+.gh-flow { display: flex; gap: 16px; }
+.gh-step { flex: 1 1 0; display: flex; flex-direction: column; }
+.gh-step p { margin-top: 8px; }
+.repo-card { display: flex; align-items: center; gap: 28px; margin-top: 48px; padding: 26px 36px; }
+.repo-card a { color: var(--sky); text-decoration: underline; }
+.gh-pills { margin-top: 32px; }
+
+/* the hand-drawn underline follows the width of the text it sits under */
+.underlined { position: relative; display: inline-block; }
+.underlined > .pen {
+  left: -8px;
+  top: calc(100% - 10px);
+  width: calc(100% + 16px);
+  height: auto;
+}
+
+/* ---- 29 · Challenges & lessons ------------------------------------------- */
+
+.lessons { display: flex; flex-direction: column; gap: 20px; }
+.lesson-row { display: flex; align-items: center; gap: 24px; }
+.lesson-row .card { flex: 1 1 0; padding: 20px 30px; color: var(--text); }
+.lesson-row .label { margin-bottom: 4px; }
+
+/* ---- 30 · Conclusion ----------------------------------------------------- */
+
+.wrap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.wrap-grid .dot-list { gap: 16px; }
+
+/* ---- 31 · Q&A ------------------------------------------------------------ */
+
+.qa-title {
+  font: 700 240px/1 var(--font-head);
+  letter-spacing: -6px;
+  color: var(--text-strong);
+}
+.qa-names { margin: 24px 0 40px; }
+
+.gh-btn {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 36px 16px 16px;
+  border: 1px solid #4A2A33;
+  border-radius: 999px;
+  background: var(--card-2);
+  text-decoration: none;
+}
+.gh-logo {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #FBEEF1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gh-logo img { display: block; width: 48px; height: 48px; object-fit: contain; }
+.gh-btn-title {
+  display: block;
+  font: 600 24px/1.55 var(--font-head);
+  color: var(--text-strong);
+  text-decoration: underline;
+}
+.gh-btn-sub { display: block; color: var(--text-soft); }
+.gh-btn-arrow {
+  font: 400 32px/1.55 var(--font-head);
+  color: #EE5D75;
+  margin-left: 12px;
+}
+
+/* the team circle: ring + five fixed avatars + centre hub */
+.team-circle {
+  position: absolute;
+  left: 1160px;
+  top: 220px;
+  width: 640px;
+  height: 640px;
+}
+.tc-ring { position: absolute; inset: 0; display: block; }
+.tc-node {
+  position: absolute;
+  width: 118px;
+  height: 118px;
+  margin: -59px 0 0 -59px;             /* left/top give the CENTRE of the avatar */
+}
+.tc-avatar {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--c);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--c);
+  font: 700 44px/1 var(--font-head);
+  box-shadow: 0 0 0 10px rgba(var(--rgb), .12), 0 0 40px rgba(var(--rgb), .35);
+}
+.tc-avatar img {
+  display: block;
+  width: 106px;
+  height: 106px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.tc-spin {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 136px;
+  height: 136px;
+  display: block;
+}
+.tc-hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 242px;
+  height: 242px;
+  margin: -121px 0 0 -121px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--card-2);
+}
+.tc-hms {
+  font: 700 72px/1.05 var(--font-head);
+  color: #EE5D75;
+  background: linear-gradient(135deg, #F4B6C2 0%, #EE5D75 50%, #B32E4B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

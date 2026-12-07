@@ -1,11 +1,48 @@
-# HMS presentation deck
+# Software Testing & Quality Assurance — presentation deck
 
-**Software Testing & Quality Assurance — DEPI / GIZ5 / SWD6 · Team (A)**
+**DEPI / GIZ5 / SWD6 · Team (A)** — graduation project: testing a Hospital Management System (manual + UI automation) and the Automation Exercise REST API.
+
+## ▶ See it live: [hms-depi.web.app](https://hms-depi.web.app)
+
+[![Cover slide: Software Testing & Quality Assurance](docs/screenshots/01-cover.jpg)](https://hms-depi.web.app)
 
 A 31-slide animated presentation that runs in the browser like PowerPoint.
-Plain HTML + CSS + JavaScript: no build step, no dependencies, no analytics, fonts and images self-hosted.
+Click or tap **anywhere** (or press `→`) for the next step, `←` to go back, `F` for fullscreen.
 
-## Open it
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/06-roadmap.jpg" width="49%" alt="Project roadmap: four sprints on a timeline, with a hand-drawn 'we're here' note">
+  <img src="docs/screenshots/11-manual-coverage.jpg" width="49%" alt="Manual test coverage: 370 test cases by functional area">
+</p>
+<p>
+  <img src="docs/screenshots/14-defects.jpg" width="49%" alt="Defect analysis: severity counts, defects by module and key findings">
+  <img src="docs/screenshots/22-architecture.jpg" width="49%" alt="Automation framework architecture in five layers">
+</p>
+<p>
+  <img src="docs/screenshots/26-automation-results.jpg" width="49%" alt="Automation execution results: 100% pass rate">
+  <img src="docs/screenshots/31-qa.jpg" width="49%" alt="Closing Q&A slide with the team circle">
+</p>
+
+The stills miss the best part — every slide animates in: drifting background glows, bars that grow, numbers that count up, and notes that write themselves by hand. [Open the live deck](https://hms-depi.web.app) to see it move.
+
+## What the deck covers
+
+- Project overview, objectives, roadmap and sprint planning
+- **Manual testing** of the HMS — 370 test cases, 87 reported defects
+- **API testing** of Automation Exercise with Postman — 184 test cases, 88.6% pass rate
+- **UI automation** with Selenium WebDriver, Java, TestNG and a Page Object Model framework — 24 of 24 tests passing
+- Tools, team responsibilities, lessons learned and recommendations
+
+The project being presented lives in the team repository: [DEPI_GIZ5_SWD6_Final-Project_Team1 — Hospital Management System](https://github.com/Alaa2391/DEPI_GIZ5_SWD6_Final-Project_Team1_-Hospital-Mangement-System-).
+
+## How it is built
+
+Plain HTML + CSS + JavaScript: no framework, no build step, no dependencies, no analytics; fonts and images are self-hosted. Every slide is laid out on a fixed 1920 × 1080 stage that scales to the window, and all motion is CSS `transform` / `opacity`, so it stays smooth on a laptop or tablet.
+
+The rest of this page is for anyone working on the deck.
+
+## Run it on your machine
 
 Double-click **`public/index.html`** — that is all. No server, no internet, no build.
 Edit any file under `public/` and refresh the browser to see the change.
@@ -64,6 +101,7 @@ public/
     deck.js             the engine: navigation, scaling, fullscreen, notes
     slides/NN-name.js   one file per slide — text lives here
   fonts/  assets/
+docs/screenshots/       pictures used in this README (not part of the site)
 ```
 
 Every slide is designed on a fixed **1920 × 1080** stage that is scaled to the window, so all sizes are plain pixels.

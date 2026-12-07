@@ -13,7 +13,6 @@
   Slide({
     title: 'Manual Test Execution Results',
     glow: [Glow('mr', 'mint')],
-    notes: 'We executed 370 manual test cases. 355 were completed, a 95.9% completion rate. Of the completed tests, 71% passed: 252 passed, 103 failed, 14 were blocked and 1 is in progress.',
 
     body: `
       <div class="label c-lav rise">Manual Testing · Results</div>

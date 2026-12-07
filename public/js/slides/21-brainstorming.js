@@ -20,7 +20,6 @@
   Slide({
     title: 'Team Brainstorming & Framework Design',
     glow: [Glow('bc', 'lavender')],
-    notes: 'All five of us brainstormed the architecture together and agreed on a shared project skeleton and core tests. Then we split the modules for individual implementation and integrated everything into one unified suite. One team, one framework, shared ownership.',
 
     body: `
       <div class="label c-mint rise">UI Automation · Teamwork</div>

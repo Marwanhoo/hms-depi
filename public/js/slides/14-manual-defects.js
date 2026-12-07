@@ -20,7 +20,6 @@
   Slide({
     title: 'Defect Analysis & Key Findings',
     glow: [Glow('bl', 'crimson')],
-    notes: 'We reported 87 defects: 2 critical, 27 high, 47 medium and 11 low. Billing had the most, then Doctors. Click to reveal each key finding, starting with the critical one: prescriptions and medical notes are unavailable for doctors.',
 
     body: `
       <div class="label c-lav rise">Manual Testing · Defects</div>

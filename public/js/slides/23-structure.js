@@ -15,7 +15,6 @@
   Slide({
     title: 'Project Structure & Skeleton',
     glow: [Glow('bl', 'lavender')],
-    notes: 'This is the project skeleton: base classes, driver management, page objects, test classes, utilities and listeners, and test resources, plus pom.xml, testng.xml and config.properties. It gives us modularity, reusability, maintainability and a consistent structure for collaboration.',
 
     body: `
       <div class="label c-mint rise">UI Automation · Framework</div>

@@ -12,7 +12,6 @@
   Slide({
     title: 'Team Members & Responsibilities',
     glow: [Glow('tr', 'lavender')],
-    notes: 'Alaa led the team as test lead and scrum master, and owned Doctors and the Authentication API. Esraa, Madiha, Shaza and Toqa each owned one HMS module and one API area. The core framework, project skeleton and core tests were shared.',
 
     body: `
       <h2 class="h2 rise">Team Members &amp; Responsibilities</h2>

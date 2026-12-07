@@ -42,12 +42,11 @@
    * Register a slide. Slides appear in the order their files are loaded in
    * index.html; the footer number is worked out automatically.
    *
-   *   title    short name (notes panel + accessibility)
+   *   title    short name (read by screen readers)
    *   glow     [Glow(...), Glow(...)]
    *   bg       'deep' for the darker #151517 background
    *   pad      'cover' for 128px padding on all sides
    *   footer   false to hide the footer (cover, Q&A)
-   *   notes    speaker notes (press N)
    *   body     HTML that flows inside the padded content area
    *   overlay  HTML placed freely on the 1920×1080 slide (position:absolute)
    *   onEnter  function (slideElement) { ... }  optional, runs on every entry

@@ -16,7 +16,6 @@
     pad: 'cover',
     footer: false,
     glow: [Glow('tr', 'teal'), Glow('bl', 'lavender')],
-    notes: 'Welcome everyone. We are Team A from DEPI GIZ5 SWD6. Our graduation project covers software testing and quality assurance across two systems: a Hospital Management System and the Automation Exercise e-commerce platform, using manual, API and UI automation testing. Our team: Alaa (team leader), Esraa, Madiha, Shaza and Toqa.',
 
     body: `
       <div class="label c-sky rise">DEPI / GIZ5 / SWD6 · TEAM (A)</div>

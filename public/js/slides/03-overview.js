@@ -5,7 +5,6 @@
   Slide({
     title: 'Project Overview',
     glow: [Glow('br', 'teal')],
-    notes: 'We tested two systems. The Hospital Management System is a web application covering users, patients, admissions, doctors, appointments and billing; we tested it manually and with UI automation. Automation Exercise is an e-commerce practice platform whose REST API we tested.',
 
     body: `
       <h2 class="h2 rise">Project Overview</h2>

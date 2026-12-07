@@ -18,7 +18,6 @@
   Slide({
     title: 'Challenges & Lessons Learned',
     glow: [Glow('tl', 'crimson')],
-    notes: 'DRAFT: placeholder challenges and lessons; replace them with the team’s own. Click to reveal each challenge and what we learned from it.',
 
     body: `
       <div class="label c-crim rise">Wrap-up</div>

@@ -5,7 +5,6 @@
   Slide({
     title: 'API Test Coverage',
     glow: [Glow('bl', 'teal')],
-    notes: 'We wrote 184 API test cases across five functional areas and four HTTP methods. Account creation and deletion, owned by Toqa, had the most: 82.',
 
     body: `
       <div class="label c-sky rise">API Testing · Automation Exercise</div>

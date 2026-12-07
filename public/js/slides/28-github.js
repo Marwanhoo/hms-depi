@@ -21,7 +21,6 @@
   Slide({
     title: 'GitHub & Team Collaboration',
     glow: [Glow('mr', 'crimson')],
-    notes: 'We built the shared skeleton together, each added a business module, then integrated and merged everything into one suite through pull requests. The stable release is tagged v2.0-sprint4-stable, with README documentation in the repository.',
 
     body: `
       <div class="label c-crim rise">Collaboration · GitHub</div>

@@ -22,7 +22,6 @@
   Slide({
     title: 'Conclusion & Recommendations',
     glow: [Glow('br', 'mint')],
-    notes: 'DRAFT recommendations, based on our results and the out-of-scope list: review them with the team. Conclusion: 370 manual cases at 95.9% completion, 87 defects including 2 critical, 184 API cases at 88.6% pass rate, and a reusable framework with 24 of 24 tests passing.',
 
     body: `
       <div class="label c-crim rise">Wrap-up</div>

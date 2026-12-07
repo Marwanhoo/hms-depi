@@ -9,7 +9,6 @@
   Slide({
     title: 'Project Tracking with Jira',
     glow: [Glow('tc', 'teal')],
-    notes: 'PLACEHOLDER: add a screenshot of the team’s Jira board here. We tracked sprints, tasks, assignees and status in Jira throughout the project.',
 
     body: `
       <div class="label c-sky rise">Collaboration · Jira</div>

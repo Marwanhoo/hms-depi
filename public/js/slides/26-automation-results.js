@@ -20,7 +20,6 @@
   Slide({
     title: 'Automation Execution Results',
     glow: [Glow('tl', 'mint'), Glow('br', 'teal')],
-    notes: 'The full automation suite passed: 24 of 24 tests, with no failures, errors or skips. It ran with Maven and TestNG in 3 minutes 42 seconds, with BUILD SUCCESS, on 6 December 2026.',
 
     body: `
       <div class="label c-mint rise">UI Automation · Results</div>

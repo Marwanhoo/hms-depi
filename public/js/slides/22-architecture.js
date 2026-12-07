@@ -14,7 +14,6 @@
   Slide({
     title: 'Automation Framework Architecture',
     glow: [Glow('tr', 'mint')],
-    notes: 'The framework is layered. Selenium WebDriver drives Chrome against HMS at the bottom; shared components such as DriverFactory, ConfigReader, listeners and screenshots sit above it; then the base test and page object layers; then the test layer with core tests and five business modules; and the TestNG suite, testng.xml, runs it all.',
 
     body: `
       <div class="label c-mint rise">UI Automation · Framework</div>

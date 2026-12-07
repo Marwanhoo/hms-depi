@@ -57,7 +57,6 @@
     bg: 'deep',
     footer: false,
     glow: [Glow('tr', 'teal'), Glow('bl', 'lavender')],
-    notes: 'Thank you for listening. We are happy to take your questions. The full project is on GitHub.',
 
     body: `
       <div class="label c-sky rise">DEPI / GIZ5 / SWD6 · TEAM (A)</div>

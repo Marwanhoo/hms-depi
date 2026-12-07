@@ -5,7 +5,6 @@
   Slide({
     title: 'UI Automation Testing Approach',
     glow: [Glow('mr', 'teal')],
-    notes: 'For UI automation we selected essential, repeatable scenarios, designed a shared architecture together, built a reusable Page Object Model skeleton, implemented our modules, integrated them into one suite, and executed and analysed it.',
 
     body: `
       <div class="label c-mint rise">UI Automation · HMS</div>

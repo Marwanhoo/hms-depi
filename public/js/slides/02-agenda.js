@@ -22,7 +22,6 @@
   Slide({
     title: 'Agenda',
     glow: [Glow('tl', 'lavender')],
-    notes: 'Here is our roadmap for today: the project and team first, then manual, API and UI automation testing, then results, lessons learned and Q&A.',
 
     body: `
       <h2 class="h2 rise">Agenda</h2>

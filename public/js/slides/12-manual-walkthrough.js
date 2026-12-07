@@ -5,7 +5,6 @@
   Slide({
     title: 'Manual Testing Walkthrough',
     glow: [Glow('tc', 'teal')],
-    notes: 'Now each of us will walk through our own module live from the Excel documentation: the test cases, how they ran, and the bug reports with severity and evidence.',
 
     body: `
       <div class="label c-lav rise">Manual Testing · Walkthrough</div>

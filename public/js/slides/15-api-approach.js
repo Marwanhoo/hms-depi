@@ -5,7 +5,6 @@
   Slide({
     title: 'API Testing Approach',
     glow: [Glow('tr', 'crimson')],
-    notes: 'For the API we analysed each endpoint, designed valid, invalid and boundary cases, executed them in Postman, validated codes, bodies and headers, checked error handling and reported defects. We covered GET, POST, PUT and DELETE. Outputs: API test cases, bug reports and a Postman collection.',
 
     body: `
       <div class="label c-sky rise">API Testing · Automation Exercise</div>

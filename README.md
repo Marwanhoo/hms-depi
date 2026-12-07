@@ -57,7 +57,6 @@ Optional: `./preview.sh` serves the same folder at `http://localhost:5080` the w
 | Back | the **‹** button, `←`, `↑`, `Backspace`, `PageUp`, swipe right |
 | First / last slide | `Home` / `End` |
 | Fullscreen | `F` (or the ⛶ button) |
-| Speaker notes | `N` (or the notes button) |
 | Jump to a slide | put it in the address bar: `…/#/14` |
 
 A "step" reveals the next click-to-reveal item (slides 14, 19, 29) and then moves to the next slide.
@@ -94,11 +93,11 @@ public/
     base.css            design system: colours, type scale, cards, pills, bars
     motion.css          ALL animation: glow, rise, pop, grow, handwriting, pen, fragments
     slides.css          layout that belongs to one slide
-    deck.css            window chrome: stage, progress bar, controls, notes
+    deck.css            window chrome: stage, progress bar, controls
     fonts.css           Poppins / Inter / Caveat (self-hosted)
   js/
     components.js       Slide, Glow, CountUp, Handwrite, PenPath, GrowBar, Fragment …
-    deck.js             the engine: navigation, scaling, fullscreen, notes
+    deck.js             the engine: navigation, scaling, fullscreen
     slides/NN-name.js   one file per slide — text lives here
   fonts/  assets/
 docs/screenshots/       pictures used in this README (not part of the site)

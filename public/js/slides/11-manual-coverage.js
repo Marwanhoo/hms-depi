@@ -5,7 +5,6 @@
   Slide({
     title: 'Manual Test Coverage',
     glow: [Glow('br', 'lavender')],
-    notes: 'We wrote 370 manual test cases across six functional areas and three user roles: admin, doctor and receptionist. Authentication and user administration had the most, with 79.',
 
     body: `
       <div class="label c-lav rise">Manual Testing · HMS</div>

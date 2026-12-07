@@ -14,7 +14,6 @@
   Slide({
     title: 'Project Objectives',
     glow: [Glow('tc', 'mint')],
-    notes: 'Our six objectives: validate functionality, assess quality, validate the API, build a reusable automation framework, report measurable results, and work in an agile way as a team.',
 
     body: `
       <h2 class="h2 rise">Project Objectives</h2>

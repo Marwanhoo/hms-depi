@@ -14,7 +14,6 @@
   Slide({
     title: 'API Test Execution Results',
     glow: [Glow('br', 'mint')],
-    notes: 'All 184 API test cases were executed: 163 passed and 21 failed, an 88.6% pass rate. Account creation and deletion had the most failures, 13.',
 
     body: `
       <div class="label c-sky rise">API Testing · Results</div>

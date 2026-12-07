@@ -10,7 +10,6 @@
     title: 'Project Video Demo',
     bg: 'deep',
     glow: [Glow('bc', 'mint')],
-    notes: 'Play the project demo video here.',
 
     body: `
       <h2 class="h2 rise">Project Video Demo</h2>

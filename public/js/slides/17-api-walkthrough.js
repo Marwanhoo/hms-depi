@@ -5,7 +5,6 @@
   Slide({
     title: 'API Testing Walkthrough',
     glow: [Glow('tl', 'crimson')],
-    notes: 'Now each of us will demonstrate our API area live in Postman, then show the test cases and bug reports in Excel.',
 
     body: `
       <div class="label c-sky rise">API Testing · Walkthrough</div>

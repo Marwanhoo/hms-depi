@@ -19,7 +19,6 @@
   Slide({
     title: 'API Defect Analysis',
     glow: [Glow('tc', 'crimson')],
-    notes: 'We reported 21 API defects: 2 high, 10 medium and 9 low priority. Account creation and deletion had 13 of them. Click to reveal the key findings.',
 
     body: `
       <div class="label c-sky rise">API Testing · Defects</div>

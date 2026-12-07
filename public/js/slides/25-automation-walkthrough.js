@@ -5,7 +5,6 @@
   Slide({
     title: 'Automation Testing Walkthrough',
     glow: [Glow('br', 'lavender')],
-    notes: 'Now each of us will open IntelliJ and walk through our page objects, test classes and assertions, then run the tests and show the TestNG results.',
 
     body: `
       <div class="label c-mint rise">UI Automation · Walkthrough</div>

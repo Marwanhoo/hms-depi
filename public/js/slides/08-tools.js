@@ -21,7 +21,6 @@
   Slide({
     title: 'Tools & Testing Environment',
     glow: [Glow('bl', 'teal')],
-    notes: 'Our toolset: Jira and Excel for tracking and documentation, Postman for API testing, and Selenium WebDriver with Java 17, TestNG, Maven and IntelliJ for automation. Git and GitHub for version control, Docker Desktop and PostgreSQL to run HMS locally on localhost:5173, and Chrome as the test browser. Automation Exercise was tested online.',
 
     body: `
       <h2 class="h2 rise">Tools &amp; Testing Environment</h2>

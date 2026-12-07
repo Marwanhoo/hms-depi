@@ -5,7 +5,6 @@
   Slide({
     title: 'Automation Test Coverage',
     glow: [Glow('tc', 'teal')],
-    notes: 'We automated 24 tests: 9 core tests built together, plus 3 for each of the five business modules. All run as the admin role in Chrome, with positive and negative scenarios.',
 
     body: `
       <div class="label c-mint rise">UI Automation · Coverage</div>

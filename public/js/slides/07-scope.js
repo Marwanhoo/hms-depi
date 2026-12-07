@@ -31,7 +31,6 @@
   Slide({
     title: 'Testing Scope & Strategy',
     glow: [Glow('mr', 'lavender')],
-    notes: 'In scope: manual functional testing, REST API and UI automation, positive, negative, boundary and edge cases, role-based access, and defect reporting. Regression, performance, cross-browser, BDD and CI/CD were out of the executed scope. We followed the six phases of the software testing life cycle.',
 
     body: `
       <h2 class="h2 rise">Testing Scope &amp; Strategy</h2>

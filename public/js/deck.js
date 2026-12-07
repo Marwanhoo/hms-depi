@@ -4,7 +4,7 @@
 
    Next:  click / tap anywhere · → · ↓ · Space · Enter · PageDown · swipe left
    Back:  the ‹ button · ← · ↑ · Backspace · PageUp · swipe right
-   Also:  F fullscreen · N speaker notes · Home / End first / last slide
+   Also:  F fullscreen · Home / End first / last slide
 
    A "step" reveals the next click-to-reveal fragment on the slide; when none
    are left it moves to the next slide. Every time a slide is entered it is
@@ -31,11 +31,8 @@
   var progress = doc.getElementById('progress');
   var counter = doc.getElementById('counter');
   var hint = doc.getElementById('hint');
-  var notesHead = doc.getElementById('notes-head');
-  var notesText = doc.getElementById('notes-text');
   var btnPrev = doc.getElementById('btn-prev');
   var btnNext = doc.getElementById('btn-next');
-  var btnNotes = doc.getElementById('btn-notes');
   var btnFull = doc.getElementById('btn-full');
 
   var index = -1;               // current slide (0-based)
@@ -137,18 +134,13 @@
     hideHint();
   }
 
-  /* ---- chrome: counter, progress, notes, URL ----------------------------- */
+  /* ---- chrome: counter, progress, URL ------------------------------------ */
 
   function update() {
-    var def = slides[index];
     counter.innerHTML = '<b>' + HMS.pad2(index + 1) + '</b> / ' + HMS.pad2(total);
     progress.style.setProperty('--p', ((index + 1) / total).toFixed(4));
     btnPrev.disabled = index === 0 && step === 0;
     btnNext.disabled = index === total - 1 && step >= frags.length;
-
-    notesHead.innerHTML = 'Notes <span>' + HMS.pad2(index + 1) + ' / ' + HMS.pad2(total) +
-      (def.title ? ' · ' + HMS.esc(def.title) : '') + '</span>';
-    notesText.textContent = def.notes || '—';
 
     var hash = '#/' + (index + 1);
     if (global.location.hash !== hash) {
@@ -175,7 +167,7 @@
     stage.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
   }
 
-  /* ---- fullscreen + notes ------------------------------------------------ */
+  /* ---- fullscreen -------------------------------------------------------- */
 
   function fullscreenElement() {
     return doc.fullscreenElement || doc.webkitFullscreenElement || null;
@@ -193,12 +185,6 @@
         if (result && result.catch) result.catch(function () { /* not allowed — ignore */ });
       }
     }
-  }
-
-  function toggleNotes() {
-    var open = doc.body.classList.toggle('notes-open');
-    btnNotes.setAttribute('aria-pressed', open ? 'true' : 'false');
-    fit();
   }
 
   /* ---- hint + auto-hiding controls --------------------------------------- */
@@ -290,9 +276,6 @@
       case 'f':
       case 'F':
         e.preventDefault(); toggleFullscreen(); break;
-      case 'n':
-      case 'N':
-        e.preventDefault(); toggleNotes(); break;
       default:
         break;
     }
@@ -370,7 +353,6 @@
 
     bindButton(btnPrev, prev);
     bindButton(btnNext, next);
-    bindButton(btnNotes, toggleNotes);
     bindButton(btnFull, toggleFullscreen);
 
     var onFullscreenChange = function () {

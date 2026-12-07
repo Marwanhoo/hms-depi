@@ -1,6 +1,6 @@
 /* ==========================================================================
    DECK SHELL — the window around the slides: letterboxed stage, progress bar,
-   back / next controls, hint and speaker-notes panel.
+   back / next controls and hint.
    (Nothing in here is on the 1920×1080 stage; these are real screen pixels.)
    ========================================================================== */
 
@@ -26,7 +26,7 @@ body {
   left: 0;
   top: 0;
   right: 0;
-  bottom: var(--notes-h, 0px);
+  bottom: 0;
   overflow: hidden;
   background: #0E0E10;
   touch-action: manipulation;
@@ -63,7 +63,7 @@ body {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: var(--notes-h, 0px);
+  bottom: 0;
   height: 2px;
   z-index: 20;
   pointer-events: none;
@@ -79,13 +79,13 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   Controls — back · counter · next · notes · fullscreen
+   Controls — back · counter · next · fullscreen
    Fades away when the mouse rests, comes back on any movement or touch.
    -------------------------------------------------------------------------- */
 .deck-ui {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--notes-h, 0px) + 12px);
+  bottom: 12px;
   transform: translateX(-50%);
   z-index: 30;
   display: flex;
@@ -166,7 +166,7 @@ body {
 .deck-hint {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--notes-h, 0px) + 68px);
+  bottom: 68px;
   transform: translateX(-50%);
   z-index: 30;
   padding: 9px 16px;
@@ -197,45 +197,8 @@ body {
 }
 .deck-hint i { font-style: normal; color: #5A5A60; margin: 0 6px; }
 @media (pointer: coarse) {
-  .deck-hint { bottom: calc(var(--notes-h, 0px) + 82px); font-size: 15px; }
+  .deck-hint { bottom: 82px; font-size: 15px; }
 }
-
-/* --------------------------------------------------------------------------
-   Speaker notes (press N) — the slide shrinks to make room above it
-   -------------------------------------------------------------------------- */
-body.notes-open { --notes-h: clamp(130px, 24vh, 240px); }
-
-.notes {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: var(--notes-h, 0px);
-  z-index: 10;
-  display: none;
-  box-sizing: border-box;
-  padding: 16px 28px 18px;
-  overflow: auto;
-  touch-action: pan-y;
-  border-top: 1px solid #2A2A2E;
-  background: #131315;
-  color: #DADADF;
-  font: 400 clamp(15px, 1.25vw, 19px)/1.55 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-body.notes-open .notes { display: block; }
-.notes-head {
-  display: flex;
-  gap: 14px;
-  align-items: baseline;
-  margin-bottom: 6px;
-  font: 600 12px/1.4 'Poppins', system-ui, sans-serif;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  color: #3EE6B4;
-}
-.notes-head span { color: #8E8E95; }
-.notes-text { margin: 0; max-width: 1100px; }
 
 /* loading / no-script fallback */
 .deck-msg {
@@ -250,5 +213,5 @@ body.notes-open .notes { display: block; }
 }
 
 @media print {
-  .deck-ui, .deck-hint, .deck-progress, .notes { display: none !important; }
+  .deck-ui, .deck-hint, .deck-progress { display: none !important; }
 }

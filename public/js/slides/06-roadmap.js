@@ -21,7 +21,6 @@
   Slide({
     title: 'Project Roadmap & Sprint Planning',
     glow: [Glow('tl', 'mint'), Glow('br', 'crimson')],
-    notes: 'We worked in four sprints. Sprint 1 was planning, ending with the test plan and roadmap. Sprint 2 was analysis and design: test cases and bug reports. Sprint 3 was implementation: the Postman collection and automation scripts. Sprint 4, where we are now, was execution and closure, ending with the test closure report and final deliverables.',
 
     body: `
       <h2 class="h2 rise">Project Roadmap &amp; Sprint Planning</h2>

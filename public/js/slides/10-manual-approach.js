@@ -5,7 +5,6 @@
   Slide({
     title: 'Manual Testing Approach',
     glow: [Glow('tl', 'teal')],
-    notes: 'Our manual approach: assess the system, design test cases, then run positive, negative, boundary and edge-case, and role-based tests.',
 
     body: `
       <div class="label c-lav rise">Manual Testing · HMS</div>

@@ -1,17 +1,17 @@
 /* 31 · Q&A  (closing slide — the only one with looping animation) */
 {
-  const { Slide, Glow, Handwrite, esc } = HMS;
+  const { Slide, Glow, Handwrite, photos, esc } = HMS;
 
   const REPO = 'https://github.com/Alaa2391/DEPI_GIZ5_SWD6_Final-Project_Team1_-Hospital-Mangement-System-';
 
   // Five avatars fixed on a ring of radius 250 (centre 320,320), 72° apart, starting at the top.
-  // `photo` shows a round picture instead of the letter.
+  // `photo` (from the list in js/components.js) shows a round picture instead of the letter.
   const members = [
-    { letter: 'A', color: 'sky',  hex: '#67CFF5' },
-    { letter: 'E', color: 'lav',  hex: '#C3A6F7' },
-    { letter: 'M', color: 'mint', hex: '#3EE6B4' },
-    { letter: 'S', color: 'crim', hex: '#C9184A', photo: 'assets/shaza.png', name: 'Shaza Rabee' },
-    { letter: 'T', color: 'pink', hex: '#FF7A93' }
+    { letter: 'A', name: 'Alaa',   color: 'sky',  hex: '#67CFF5', photo: photos.alaa },
+    { letter: 'E', name: 'Esraa',  color: 'lav',  hex: '#C3A6F7', photo: photos.esraa },
+    { letter: 'M', name: 'Madiha', color: 'mint', hex: '#3EE6B4', photo: photos.madiha },
+    { letter: 'S', name: 'Shaza',  color: 'crim', hex: '#C9184A', photo: photos.shaza },
+    { letter: 'T', name: 'Toqa',   color: 'pink', hex: '#FF7A93', photo: photos.toqa }
   ];
 
   const CENTER = 320;
@@ -85,14 +85,14 @@
         ${members.map((m, i) => {
           const p = point(i);
           return `
-            <div class="tc-node c-${m.color}" style="left:${r1(p.x)}px;top:${r1(p.y)}px">
+            <div class="tc-node c-${m.color} pop" style="left:${r1(p.x)}px;top:${r1(p.y)}px;--d:${420 + i * 110}ms">
               <div class="tc-avatar">
-                ${m.photo ? `<img src="${m.photo}" alt="${esc(m.name || m.letter)}">` : m.letter}
+                ${m.photo ? `<img src="${m.photo}" alt="${esc(m.name)}">` : m.letter}
               </div>
               ${spinner(m.hex)}
             </div>`;
         }).join('')}
-        <div class="tc-hub">
+        <div class="tc-hub pop" style="--d:320ms">
           <div class="tc-hms">HMS</div>
           <div class="label">Project</div>
         </div>

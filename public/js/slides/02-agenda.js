@@ -28,7 +28,7 @@
       <div class="agenda">
         ${agenda.map(([color, title], i) => `
           <div class="agenda-item rise d${i + 1}">
-            <span class="agenda-num c-${color}">${pad2(i + 1)}</span>
+            <span class="agenda-num c-${color} pop" style="--d:${(i + 1) * 50 + 120}ms">${pad2(i + 1)}</span>
             <span>${esc(title)}</span>
           </div>`).join('')}
       </div>

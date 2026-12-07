@@ -1,14 +1,14 @@
 /* 21 · Team Brainstorming & Framework Design */
 {
-  const { Slide, Glow, Handwrite, esc, pad2 } = HMS;
+  const { Slide, Glow, Handwrite, photos, esc, pad2 } = HMS;
 
-  // `photo` replaces the initial with a round picture.
+  // `photo` (from the list in js/components.js) replaces the initial with a round picture.
   const people = [
-    { initial: 'A', name: 'Alaa',   color: 'sky' },
-    { initial: 'E', name: 'Esraa',  color: 'lav' },
-    { initial: 'M', name: 'Madiha', color: 'mint' },
-    { initial: 'S', name: 'Shaza',  color: 'crim', photo: 'assets/shaza.png' },
-    { initial: 'T', name: 'Toqa',   color: 'pink' }
+    { initial: 'A', name: 'Alaa',   color: 'sky',  photo: photos.alaa },
+    { initial: 'E', name: 'Esraa',  color: 'lav',  photo: photos.esraa },
+    { initial: 'M', name: 'Madiha', color: 'mint', photo: photos.madiha },
+    { initial: 'S', name: 'Shaza',  color: 'crim', photo: photos.shaza },
+    { initial: 'T', name: 'Toqa',   color: 'pink', photo: photos.toqa }
   ];
 
   const flow = [
@@ -44,7 +44,7 @@
         ${flow.map((f, i) => `
           ${i ? `<span class="sep rise d${i * 2 + 8}">→</span>` : ''}
           <div class="card c-${f.color} rise d${i * 2 + 9}">
-            <span class="pill sm">${pad2(i + 1)}</span>
+            <span class="pill sm pop" style="--d:${(i * 2 + 9) * 50 + 120}ms">${pad2(i + 1)}</span>
             <h3 class="h3">${esc(f.title)}</h3>
             <p>${esc(f.text)}</p>
           </div>`).join('')}

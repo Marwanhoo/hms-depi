@@ -341,7 +341,8 @@
     [
       'assets/jira-logo.png', 'assets/jira-status.jpg', 'assets/jira-sprints.jpg',
       'assets/jira-assignees.jpg', 'assets/jira-tasks.jpg',
-      'assets/shaza.png', 'assets/github-mark.png'
+      'assets/alaa.jpg', 'assets/madiha.jpg', 'assets/shaza.png', 'assets/toqa.jpg',
+      'assets/github-mark.png'
     ].forEach(function (src) { HMS.hasImage(src); });
   }
 

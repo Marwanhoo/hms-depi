@@ -22,7 +22,7 @@
         ${objectives.map((o, i) => `
           <div class="card c-${o.color} rise d${i + 2}">
             <div class="dot-head">
-              <i class="dot s22"></i>
+              <i class="dot s22 pop" style="--d:${(i + 2) * 50 + 140}ms"></i>
               <span class="label">Objective ${pad2(i + 1)}</span>
             </div>
             <h3 class="h3">${esc(o.title)}</h3>

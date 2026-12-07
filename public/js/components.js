@@ -210,7 +210,7 @@
     var first = o.first == null ? 2 : o.first;
     return '<div class="steps' + (o.tight ? ' tight' : '') + '">' + items.map(function (it, i) {
       return '<div class="card step c-' + (it.color || COLOR_CYCLE[i % COLOR_CYCLE.length]) + ' rise d' + (first + i) + '">' +
-        '<span class="pill sm">Step ' + pad2(i + 1) + '</span>' +
+        '<span class="pill sm pop" style="--d:' + ((first + i) * 50 + 120) + 'ms">Step ' + pad2(i + 1) + '</span>' +
         '<h3 class="h3">' + esc(it.title) + '</h3>' +
         '<p>' + esc(it.text) + '</p>' +
       '</div>';
@@ -223,7 +223,7 @@
     var first = o.first == null ? 3 : o.first;
     return '<div class="walks ' + (items.length === 2 ? 'two' : 'three') + '">' + items.map(function (it, i) {
       return '<div class="card walk c-' + it.color + ' rise d' + (first + i * 2) + '">' +
-        '<span class="pill">' + esc(it.tag) + '</span>' +
+        '<span class="pill pop" style="--d:' + ((first + i * 2) * 50 + 120) + 'ms">' + esc(it.tag) + '</span>' +
         '<h3 class="h3">' + esc(it.title) + '</h3>' +
         '<p>' + esc(it.text) + '</p>' +
       '</div>';
@@ -240,6 +240,18 @@
   function Fragment(html, className) {
     return '<div class="frag' + (className ? ' ' + className : '') + '">' + html + '</div>';
   }
+
+  /* ---- team photos -------------------------------------------------------
+     One line per member; used by the team slides (9, 21 and the Q&A circle).
+     Put a square picture in public/assets/ and write its path here.
+     Leave it as '' to show the member's initials instead. */
+  var photos = {
+    alaa:   'assets/alaa.jpg',
+    esraa:  '',
+    madiha: 'assets/madiha.jpg',
+    shaza:  'assets/shaza.png',
+    toqa:   'assets/toqa.jpg'
+  };
 
   /* ---- behaviours that need JavaScript ---------------------------------- */
 
@@ -356,6 +368,7 @@
     StepCards: StepCards,
     WalkCards: WalkCards,
     Fragment: Fragment,
+    photos: photos,
     esc: esc,
     pad2: pad2,
     runCountUps: runCountUps,

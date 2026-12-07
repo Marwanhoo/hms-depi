@@ -31,7 +31,7 @@
           <div class="traits">
             ${traits.map((t, i) => `
               <div class="card c-${t.color} rise d${i + 4}">
-                <div class="dot-head"><i class="dot s22"></i><span class="label">${esc(t.title)}</span></div>
+                <div class="dot-head"><i class="dot s22 pop" style="--d:${(i + 4) * 50 + 140}ms"></i><span class="label">${esc(t.title)}</span></div>
                 <p>${esc(t.text)}</p>
               </div>`).join('')}
           </div>

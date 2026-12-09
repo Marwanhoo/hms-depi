@@ -140,6 +140,20 @@ body {
 }
 .ui-count b { font-weight: 600; color: #EDEDF0; }
 
+/* "Loading 45%" → "✓ All loaded": pictures and video being fetched into memory */
+.ui-load {
+  margin-left: 4px;
+  padding: 0 12px 0 12px;
+  border-left: 1px solid rgba(255, 255, 255, .12);
+  color: #8E8E95;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .3px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.ui-load.done { color: #3EE6B4; }
+.ui-load[hidden] { display: none; }
+
 .ui-sep {
   width: 1px;
   height: 18px;

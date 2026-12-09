@@ -15,6 +15,7 @@
   Slide({
     title: 'Project Video Demo',
     className: 's05',
+    assets: [VIDEO],                 // downloaded in the background as soon as the deck opens
     bg: 'deep',
     glow: [Glow('bc', 'mint')],
 
@@ -66,8 +67,23 @@
         frame.style.width = (width + 4) + 'px';
         frame.style.height = (Math.round(width / ratio) + 4) + 'px';
 
-        video.src = VIDEO + '#t=0.001';      // the very first frame is the still picture
+        show();
         frame.classList.add('has-video');
+      });
+
+      // Play from memory once the file has been downloaded (see preloadMedia in
+      // components.js); until then, straight from the network.
+      const show = () => {
+        const url = HMS.asset(VIDEO);
+        video.src = url === VIDEO ? VIDEO + '#t=0.001' : url;   // first frame = the still picture
+      };
+      video.addEventListener('loadedmetadata', () => {
+        if (video.currentTime < 0.001) video.currentTime = 0.001;
+      });
+      HMS.mediaReady.then(() => {
+        const untouched = video.paused && video.currentTime < 0.05;
+        if (frame.isConnected && untouched && HMS.asset(VIDEO) !== VIDEO && video.src.indexOf('blob:') !== 0 &&
+            frame.classList.contains('has-video')) show();
       });
 
       const setPlaying = (on) => {

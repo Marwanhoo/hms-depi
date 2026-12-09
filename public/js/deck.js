@@ -61,6 +61,10 @@
     if (def.footer !== false) {
       fg += '<div class="slide-footer"><span>' + HMS.esc(FOOTER_TEXT) + '</span><span>' + HMS.pad2(i + 1) + '</span></div>';
     }
+    // pictures that are already in memory are used from there (no network needed)
+    fg = fg.replace(/(src=")(assets\/[^"]+)(")/g, function (match, open, path, close) {
+      return open + HMS.asset(path) + close;
+    });
     el.innerHTML = (def.glow || []).join('') + '<div class="slide-fg">' + fg + '</div>';
     return el;
   }
@@ -212,7 +216,7 @@
   var lastWake = 0;
 
   function sleep() {
-    if (ui.matches(':hover') || ui.contains(doc.activeElement)) {
+    if (loadingMedia || ui.matches(':hover') || ui.contains(doc.activeElement)) {
       idleTimer = global.setTimeout(sleep, IDLE_MS);
       return;
     }
@@ -337,14 +341,44 @@
   }
 
   /** Fetch the pictures in the background so no slide waits for one later. */
-  function warmImages() {
-    [
-      'assets/jira-logo.png', 'assets/jira-status.jpg', 'assets/jira-sprints.jpg',
-      'assets/jira-assignees.jpg', 'assets/jira-tasks.jpg',
-      'assets/alaa.jpg', 'assets/madiha.jpg', 'assets/shaza.png', 'assets/toqa.jpg',
-      'assets/github-mark.png'
-    ].forEach(function (src) { HMS.hasImage(src); });
-    HMS.hasVideo('assets/demo.mp4');
+  var loadingMedia = false;
+
+  /** Every file under assets/ that any slide uses (found in the slides themselves). */
+  function mediaList() {
+    var found = {};
+    slides.forEach(function (def, i) {
+      var html = part(def, 'body', i + 1) + part(def, 'overlay', i + 1);
+      (html.match(/assets\/[A-Za-z0-9._-]+/g) || []).forEach(function (p) { found[p] = true; });
+      (def.assets || []).forEach(function (p) { found[p] = true; });
+    });
+    return Object.keys(found);
+  }
+
+  /**
+   * Download all pictures and the video in the background and keep them in memory,
+   * so a presenter on a weak connection never waits on a slide. The little status
+   * in the controls shows the progress, then "All loaded".
+   */
+  function loadMedia() {
+    var status = doc.getElementById('ui-load');
+    HMS.hasVideo('assets/demo.mp4');                 // learn the video's shape early
+    if (global.location.protocol === 'file:') { HMS.preloadMedia([], null); return; }
+
+    loadingMedia = true;
+    status.hidden = false;
+    status.textContent = 'Loading 0%';
+    wake();
+
+    HMS.preloadMedia(mediaList(), function (fraction) {
+      status.textContent = 'Loading ' + Math.round(fraction * 100) + '%';
+    }).then(function (result) {
+      loadingMedia = false;
+      if (result.skipped || result.loaded < result.total) { status.hidden = true; return; }
+      status.textContent = '\u2713 All loaded';
+      status.classList.add('done');
+      lastWake = 0; wake();
+      global.setTimeout(function () { status.hidden = true; }, 6000);
+    });
   }
 
   function start() {
@@ -392,7 +426,7 @@
       go(first.slide, first.step);
       wake();
       if (first.slide === 0) showHint();
-      warmImages();
+      loadMedia();
     });
   }
 

@@ -50,6 +50,8 @@
    *   body     HTML that flows inside the padded content area
    *   overlay  HTML placed freely on the 1920×1080 slide (position:absolute)
    *   onEnter  function (slideElement) { ... }  optional, runs on every entry
+   *   assets   ['assets/file.mp4']  files the slide loads from JavaScript, so they
+   *            are downloaded ahead of time too (pictures in the HTML are found automatically)
    */
   function Slide(def) {
     slides.push(def);
@@ -354,6 +356,95 @@
     return probes[src];
   }
 
+  /* ---- media kept in memory -----------------------------------------------
+     Right after the first slide appears, every picture and the demo video are
+     downloaded once and kept in memory. From then on no slide needs the network
+     for them, so a weak or lost connection cannot stall the presentation.
+     (Opened straight from disk there is nothing to download, so this is skipped.) */
+
+  var blobUrls = {};                 // 'assets/demo.mp4' -> 'blob:…' once it is in memory
+  var mediaDone;
+  var mediaReady = new Promise(function (resolve) { mediaDone = resolve; });
+  var mediaStarted = false;
+
+  /** The in-memory copy of a file if it has been downloaded, otherwise its normal path. */
+  function asset(path) {
+    return blobUrls[path] || path;
+  }
+
+  function fetchAsBlob(path, onBytes) {
+    return global.fetch(path).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var total = parseInt(res.headers.get('Content-Length'), 10) || 0;
+      var type = res.headers.get('Content-Type') || '';
+      if (!res.body || !res.body.getReader) {
+        return res.blob().then(function (blob) { onBytes(blob.size, blob.size); return blob; });
+      }
+      var reader = res.body.getReader();
+      var chunks = [];
+      var received = 0;
+      function pump() {
+        return reader.read().then(function (step) {
+          if (step.done) { onBytes(received, received); return new Blob(chunks, { type: type }); }
+          chunks.push(step.value);
+          received += step.value.length;
+          onBytes(received, total);
+          return pump();
+        });
+      }
+      return pump();
+    });
+  }
+
+  /**
+   * Download every file in `paths` into memory. `onProgress(fraction)` is called with 0…1.
+   * Resolves { loaded, total, skipped } — it never rejects; a file that fails is simply
+   * served from the network as before.
+   */
+  function preloadMedia(paths, onProgress) {
+    if (mediaStarted) return mediaReady;
+    mediaStarted = true;
+
+    var canDo = global.fetch && global.URL && global.URL.createObjectURL && global.Blob &&
+      global.location.protocol !== 'file:';
+    if (!canDo || !paths.length) {
+      mediaDone({ loaded: 0, total: paths.length, skipped: true });
+      return mediaReady;
+    }
+
+    var received = {}, sizes = {}, finished = 0;
+    function report() {
+      if (!onProgress) return;
+      var got = 0, all = 0;
+      paths.forEach(function (p) { got += received[p] || 0; all += sizes[p] || 0; });
+      // until every file has announced its size, count finished files as well
+      var byBytes = all ? got / all : 0;
+      var byFiles = finished / paths.length;
+      onProgress(Math.max(0, Math.min(1, Math.min(byBytes, byFiles + (1 / paths.length)))));
+    }
+
+    Promise.all(paths.map(function (p) {
+      return fetchAsBlob(p, function (got, total) {
+        received[p] = got;
+        sizes[p] = Math.max(total || 0, got);
+        report();
+      }).then(function (blob) {
+        blobUrls[p] = global.URL.createObjectURL(blob);
+        finished += 1;
+        report();
+        return true;
+      }).catch(function () {
+        finished += 1;
+        report();
+        return false;
+      });
+    })).then(function (results) {
+      mediaDone({ loaded: results.filter(Boolean).length, total: paths.length, skipped: false });
+    });
+
+    return mediaReady;
+  }
+
   /* ---- public API ------------------------------------------------------- */
 
   global.HMS = {
@@ -376,6 +467,9 @@
     runCountUps: runCountUps,
     hasImage: hasImage,
     hasVideo: hasVideo,
+    asset: asset,
+    preloadMedia: preloadMedia,
+    mediaReady: mediaReady,
     reducedMotion: reducedMotion
   };
 })(window);

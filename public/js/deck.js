@@ -344,6 +344,7 @@
       'assets/alaa.jpg', 'assets/madiha.jpg', 'assets/shaza.png', 'assets/toqa.jpg',
       'assets/github-mark.png'
     ].forEach(function (src) { HMS.hasImage(src); });
+    HMS.hasVideo('assets/demo.mp4');
   }
 
   function start() {

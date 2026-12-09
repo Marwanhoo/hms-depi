@@ -85,6 +85,7 @@
   border-radius: 28px;
   background: var(--card-2);
   overflow: hidden;
+  transition: border-color .5s ease, box-shadow .5s ease;
 }
 .video-ph {
   position: absolute;
@@ -105,8 +106,82 @@
   background: var(--card-2);           /* side bars blend into the frame */
   display: none;
 }
-.video-frame.has-video video { display: block; }
 .video-frame.has-video .video-ph { display: none; }
+
+/* the picture comes into focus a moment after the frame has popped in */
+@keyframes video-focus {
+  from { opacity: 0; transform: scale(1.04); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.video-frame.has-video video {
+  display: block;
+  animation: video-focus .8s var(--ease-out) .35s both;
+}
+
+/* a soft shade over the still picture so the play button stands out
+   (it stops above the video's own control bar) */
+.video-shade,
+.video-play { display: none; }
+.video-frame.has-video .video-shade {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(12, 12, 14, 0) 70px, rgba(12, 12, 14, .45) 160px);
+  transition: opacity .45s ease;
+  animation: fade .6s ease .5s backwards;
+}
+
+/* big play button: pops in, then keeps sending out a slow ring */
+.video-frame.has-video .video-play {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 128px;
+  height: 128px;
+  margin: -64px 0 0 -64px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: opacity .35s ease, transform .35s var(--ease-out);
+  animation: pop .5s var(--ease-pop) .75s backwards;
+}
+.video-play svg { display: block; position: relative; }
+@keyframes play-ring {
+  from { opacity: .75; transform: scale(1); }
+  to   { opacity: 0;   transform: scale(1.65); }
+}
+.video-play::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--mint);
+  opacity: 0;
+  animation: play-ring 2.2s ease-out 1.5s infinite;
+}
+.video-play:focus-visible { outline: 3px solid var(--sky); outline-offset: 6px; }
+
+/* while it plays: button and shade step back, the frame glows,
+   and the handwritten note fades so nothing sits over the picture */
+.video-frame.is-playing {
+  border-color: var(--mint);
+  box-shadow: 0 0 70px rgba(62, 230, 180, .28);
+}
+.video-frame.is-playing .video-shade { opacity: 0; }
+.video-frame.is-playing .video-play {
+  opacity: 0;
+  transform: scale(1.3);
+  pointer-events: none;
+}
+.video-frame.is-playing .video-play::before { animation: none; }
+.slide .hw,
+.slide .pen { transition: opacity .4s ease; }
+.slide.video-playing .hw,
+.slide.video-playing .pen { opacity: 0; }
 
 /* ---- 06 · Roadmap -------------------------------------------------------- */
 

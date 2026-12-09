@@ -330,7 +330,7 @@
     return probes[src];
   }
 
-  /** Resolves true if the video exists and the browser can play it. */
+  /** Resolves { width, height, duration } if the video exists and can be played, otherwise false. */
   function hasVideo(src) {
     if (!probes[src]) {
       probes[src] = new Promise(function (resolve) {
@@ -343,7 +343,9 @@
         };
         v.preload = 'metadata';
         v.muted = true;
-        v.onloadedmetadata = function () { done(true); };
+        v.onloadedmetadata = function () {
+          done({ width: v.videoWidth, height: v.videoHeight, duration: v.duration });
+        };
         v.onerror = function () { done(false); };
         v.src = src;
         global.setTimeout(function () { done(false); }, 15000);

@@ -2,7 +2,8 @@
    The recording lives at  public/assets/demo.mp4  — replace that file to change
    the video. If the file is missing, the "Demo video goes here" placeholder shows.
 
-   How it appears: the frame takes the video's own shape, the picture comes into
+   How it appears: the frame is as large as the slide allows (1280 × 720 for a
+   16:9 video) and takes the video's own shape, the picture comes into
    focus, then a big play button pops in with a soft pulse. Pressing it (or the
    video) plays from the very beginning; the frame glows while it is playing and
    the handwritten note steps aside. The rest of the screen still means "next". */
@@ -13,6 +14,7 @@
 
   Slide({
     title: 'Project Video Demo',
+    className: 's05',
     bg: 'deep',
     glow: [Glow('bc', 'mint')],
 
@@ -40,12 +42,12 @@
     `,
 
     overlay: `
-      ${Handwrite('press play!', { x: 1540, y: 262, size: 54, at: 0.9, dur: 0.8 })}
+      ${Handwrite('press play!', { x: 1396, y: 80, size: 54, at: 0.9, dur: 0.8 })}
       ${PenPath({
-        x: 1440, y: 322, w: 130, h: 100,
+        x: 1316, y: 140, w: 104, h: 80,
         strokes: [
-          { d: 'M120 12C88 8 58 24 46 54C40 70 40 80 44 92', at: 1.5, dur: 0.5 },
-          { d: 'M30 80L44 94L58 80', at: 2.0, dur: 0.25 }
+          { d: 'M96 9.6C70.4 6.4 46.4 19.2 36.8 43.2C32 56 32 64 35.2 73.6', at: 1.5, dur: 0.5 },
+          { d: 'M24 64L35.2 75.2L46.4 64', at: 2.0, dur: 0.25 }
         ]
       })}
     `,
@@ -57,11 +59,12 @@
       HMS.hasVideo(VIDEO).then((info) => {
         if (!info || !frame.isConnected) return;
 
-        // Give the frame the video's own proportions: a bigger picture, no side bars.
-        // (The frame is 1100px wide inside its border; the height may grow from 520 up to 640.)
-        const ratio = info.width && info.height ? info.width / info.height : 1100 / 520;
-        const height = Math.max(520, Math.min(640, Math.round(1100 / ratio)));
-        frame.style.height = (height + 4) + 'px';
+        // Give the frame the video's own proportions, as large as fits (up to 1280 × 720
+        // inside the border), so the picture fills it with no side bars.
+        const ratio = info.width && info.height ? info.width / info.height : 16 / 9;
+        const width = Math.round(Math.min(1280, 720 * ratio));
+        frame.style.width = (width + 4) + 'px';
+        frame.style.height = (Math.round(width / ratio) + 4) + 'px';
 
         video.src = VIDEO + '#t=0.001';      // the very first frame is the still picture
         frame.classList.add('has-video');

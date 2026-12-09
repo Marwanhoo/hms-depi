@@ -76,11 +76,13 @@
 
 /* ---- 05 · Video demo ----------------------------------------------------- */
 
+.s05 .h2 { margin-bottom: 28px; }      /* the video gets the room instead */
 .video-frame {
   position: relative;
   align-self: center;
-  width: 1104px;
-  height: 524px;
+  flex: none;                           /* keep its full height (it may reach into the bottom margin) */
+  width: 1284px;                        /* 1280 × 720 picture + 2px border */
+  height: 724px;
   border: 2px solid var(--line);
   border-radius: 28px;
   background: var(--card-2);

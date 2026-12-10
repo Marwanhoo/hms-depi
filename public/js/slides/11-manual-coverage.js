@@ -12,18 +12,17 @@
 
       ${KpiRow([
         { value: '370', caption: 'Test cases', count: true, mint: true },
-        { value: '06',  caption: 'Functional areas' },
+        { value: '05',  caption: 'Functional areas' },
         { value: '03',  caption: 'User roles' }
       ])}
 
       <div class="label chart-label rise d5">Test cases by functional area · roles: Admin • Doctor • Receptionist</div>
       ${BarChart([
-        { label: 'Authentication & User Administration', value: 79, color: 'sky' },
-        { label: 'Patients',                             value: 50, color: 'lav' },
-        { label: 'Admissions',                           value: 59, color: 'mint' },
-        { label: 'Doctors',                              value: 67, color: 'crim' },
-        { label: 'Appointments',                         value: 41, color: 'sky' },
-        { label: 'Billing',                              value: 74, color: 'lav' }
+        { label: 'Patients',     value: 50, color: 'lav' },
+        { label: 'Admissions',   value: 59, color: 'mint' },
+        { label: 'Doctors',      value: 67, color: 'crim' },
+        { label: 'Appointments', value: 41, color: 'sky' },
+        { label: 'Billing',      value: 74, color: 'lav' }
       ])}
     `
   });

@@ -45,7 +45,7 @@ Billing and Doctors were the areas with the most defects. The full breakdown, by
 
 | Type of testing | What it means | What the team did |
 |---|---|---|
-| **Manual testing** | A person follows written steps and checks the result, the way a real user would. | 370 test cases across six areas of the hospital system and three kinds of user: admin, doctor and receptionist. |
+| **Manual testing** | A person follows written steps and checks the result, the way a real user would. | 370 test cases across five areas of the hospital system and three kinds of user: admin, doctor and receptionist. |
 | **API testing** | Checking the "back door" other programs use to talk to a system, without going through the screens. | 184 test cases on the Automation Exercise platform. |
 | **UI automation** | A program clicks through the screens by itself, so the same checks can be repeated at any time. | A reusable test framework with 24 automated tests for the hospital system. |
 
